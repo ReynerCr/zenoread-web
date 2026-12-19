@@ -11,7 +11,7 @@ export default defineConfig({
     tailwindcss(),
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     tanstackStart({ server: { entry: "server" } }),
-    nitro(),
+    nitro({ preset: process.env.VERCEL ? "vercel" : "node-server" }),
     viteReact(),
   ],
 });
